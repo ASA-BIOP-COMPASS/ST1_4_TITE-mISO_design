@@ -1,6 +1,6 @@
 # TITE-mISO: Time-to-Event Modified Isotonic Regression-Based Phase I/II Dose Optimization
 
-[![Paper DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.cct.2023.107139-176B87)](https://doi.org/10.1016/j.cct.2023.107139) [![R](https://img.shields.io/badge/language-R-276DC3)](https://www.r-project.org/) [![Website](https://img.shields.io/badge/project-website-176B87)](https://asa-biop-compass.github.io/ST1_4_TITE-mISO_design/)
+[![Paper DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.cct.2023.107139-176B87)](https://doi.org/10.1016/j.cct.2023.107139) [![R](https://img.shields.io/badge/language-R-276DC3)](https://www.r-project.org/)
 
 **ASA-BIOP-COMPASS · ST1.4 · TITE-mISO design**
 
@@ -22,7 +22,7 @@ The optimal biological dose (OBD) may be below the maximum tolerated dose when e
 
 This repository simulates TITE-mISO only. Published mISO-S comparator results are included for context, not as a second simulator. See [ST1.3 mISO](https://github.com/ASA-BIOP-COMPASS/ST1_3_mISO_design) for the complete-outcome companion project.
 
-## Repository structure
+## Core repository structure
 
 ```text
 .
@@ -30,9 +30,6 @@ This repository simulates TITE-mISO only. Published mISO-S comparator results ar
 ├── DESCRIPTION
 ├── CITATION.cff
 ├── LICENSE
-├── index.html
-├── skills.html
-├── assets/
 ├── R/
 │   └── TITE_mISO.oc.R
 ├── scripts/
@@ -50,18 +47,11 @@ This repository simulates TITE-mISO only. Published mISO-S comparator results ar
 │   └── smoke_test.R
 ├── .github/workflows/r-check.yml
 ├── docs/
+│   ├── method_reference.md
+│   └── implementation_notes.md
 ├── paper/
-├── profile/
-└── tite-miso-design/
-    ├── SKILL.md
-    ├── README.md
-    ├── reference.md
-    └── examples.md
+└── profile/
 ```
-
-## Agent skill and project website
-
-The [agent skill](tite-miso-design/) documents inputs, algorithm, assumptions and reproducible analysis. It requires real R execution for new results. The [website](https://asa-biop-compass.github.io/ST1_4_TITE-mISO_design/) (after deployment) provides an interactive explorer for the six Table 2 scenarios, including published TITE-mISO and mISO-S trial durations. Open `index.html` locally without a server; enable GitHub Pages at Settings → Pages → main → /(root). See [Pages guide](docs/github_pages_website_guide.md).
 
 ## Requirements
 
@@ -142,7 +132,7 @@ Time units must be consistent. Endpoints are simulated independently conditional
 | `trial.dur.followup` | Mean time including full scheduled follow-up for all enrolled patients, even after early stopping |
 | `true.toxicity.miso`, `true.efficacy.miso` | Input rates retained using original output-field names |
 
-All percent fields use a 0–100 scale. `trial.dur` is in the same units as the windows and accrual rate; the paper scenario scripts use months. See [method reference](tite-miso-design/reference.md) for formulas.
+All percent fields use a 0–100 scale. `trial.dur` is in the same units as the windows and accrual rate; the paper scenario scripts use months. See [method reference](docs/method_reference.md) for formulas.
 
 ## Published delayed-outcome results
 

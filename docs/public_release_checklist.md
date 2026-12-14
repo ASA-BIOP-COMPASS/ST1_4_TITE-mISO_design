@@ -6,6 +6,6 @@
 - [ ] Review monotone screening, AIC convention, exploration and early stopping.
 - [ ] Run `Rscript tests/smoke_test.R`; confirm GitHub Actions success.
 - [ ] Run quick simulations and the full six-scenario analysis; compare against Table 2 with MC error, investigate differences, and record R/package versions.
-- [ ] Confirm website scenario data and citation against paper; note historical values vs new simulations.
+- [ ] Confirm published scenario data and citation against paper; note historical values vs new simulations.
 - [ ] Ensure no confidential materials or patient data are uploaded.
-- [ ] Enable Pages and verify hosted links. Do not claim validation until completed.
+- [ ] Do not claim numerical validation until the R tests and comparison with published results are completed.

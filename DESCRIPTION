@@ -1,0 +1,10 @@
+Package: TITE.mISO.research
+Type: Project
+Title: Time-to-Event Modified Isotonic Regression-Based Phase I/II Dose Optimization
+Version: 0.1.0
+Description: Research simulations for TITE-mISO, the delayed-outcome extension published as mISO-B by Qiu et al. (2023). Source-based project, not an installable package.
+Depends: R (>= 4.0.0)
+Imports: Iso
+License: Pending rights-holder approval; see LICENSE
+Encoding: UTF-8
+URL: https://github.com/ASA-BIOP-COMPASS/ST1_4_TITE-mISO_design

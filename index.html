@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TITE-mISO: time-to-event modified isotonic regression-based phase I/II oncology dose optimization. Research simulations, published scenarios, and agent skill.">
+<title>TITE-mISO | ASA-BIOP-COMPASS ST1.4</title>
+<link rel="stylesheet" href="assets/styles.css">
+<script src="assets/scenarios.js" defer></script><script src="assets/site.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav">
+  <a class="brand" href="index.html" aria-label="TITE-mISO home"><span class="mark">TI</span><span><strong>TITE-mISO design</strong><small>ASA-BIOP-COMPASS · ST1.4</small></span></a>
+  <nav class="nav-links" aria-label="Main navigation"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#code">Code</a><a href="skills.html">Agent skill</a><a href="https://github.com/ASA-BIOP-COMPASS/ST1_4_TITE-mISO_design">GitHub ↗</a></nav>
+</div></header>
+<main>
+  <div class="wrap">
+    <section class="hero" id="overview">
+      <div>
+        <p class="eyebrow">Phase I/II clinical trial design · Oncology</p>
+        <h1>Optimize dose with <span class="accent">delayed outcomes.</span></h1>
+        <p class="lead">Time-to-event modified isotonic regression for phase I/II trials. Use partial toxicity and efficacy follow-up to guide cohort decisions and identify the optimal biological dose (OBD).</p>
+        <div class="actions"><a class="button primary" href="https://doi.org/10.1016/j.cct.2023.107139">Read the paper ↗</a><a class="button" href="#code">Run the R code</a><a class="button" href="skills.html">Explore the skill</a></div>
+        <div class="citation-line"><span style="color:var(--teal);font-weight:700">TITE-mISO = mISO-B in the original paper.</span><br><strong>Qiu et al. (2023)</strong> · <em>Contemporary Clinical Trials</em><br>127:107139 · DOI 10.1016/j.cct.2023.107139</div>
+      </div>
+      <div class="panel explorer" id="scenarios">
+        <div class="panel-top"><h3>Explore dose–response patterns</h3><span class="kicker">Table 2</span></div>
+        <p style="font-size:14px;margin-bottom:0">Choose a published simulation scenario.</p>
+        <div class="scenario-control" role="group" aria-label="Published scenario selection">
+          <button type="button" data-scenario="1" aria-pressed="false">S1</button><button type="button" data-scenario="2" aria-pressed="true">S2</button><button type="button" data-scenario="3" aria-pressed="false">S3</button><button type="button" data-scenario="4" aria-pressed="false">S4</button><button type="button" data-scenario="5" aria-pressed="false">S5</button><button type="button" data-scenario="6" aria-pressed="false">S6</button>
+        </div>
+        <div class="panel-top"><span id="scenario-label" style="font-weight:650">Plateau at dose 2</span><span class="kicker">True rates</span></div>
+        <div class="legend"><span><i class="key eff"></i>Efficacy</span><span><i class="key tox"></i>Toxicity</span></div>
+        <svg id="curve-chart" class="chart" viewBox="0 0 466 263" role="img" aria-label="Dose response curve for Scenario 2"></svg>
+        <p class="status-line" aria-live="polite">True OBD: <strong id="true-obd">Dose 2</strong> · Safety limit 30% · Efficacy floor 50%</p>
+        <noscript><p>Enable JavaScript to explore the scenarios. All values are available in <a href="data/scenarios.csv">scenarios.csv</a>.</p></noscript>
+      </div>
+    </section>
+    <div class="settings-strip" aria-label="Published simulation settings">
+      <div><div class="metric">6</div><div class="metric-sub">Candidate doses</div></div>
+      <div><div class="metric">60</div><div class="metric-sub">Maximum sample size</div></div>
+      <div><div class="metric">3</div><div class="metric-sub">Patients per cohort</div></div>
+      <div><div class="metric">10,000</div><div class="metric-sub">Trials per scenario</div></div>
+    </div>
+    <p class="chart-note" style="margin:-40px 0 34px">Paper setting: 3-month toxicity and efficacy windows · 3 patients/month · Weibull event times.</p>
+    <section class="content" id="method">
+      <p class="eyebrow">Statistical framework</p><h2>Partial follow-up. Safety screening. Adaptive allocation.</h2>
+      <p class="section-intro">For a targeted agent or immunotherapy, a higher dose may increase toxicity without improving biological response. TITE-mISO incorporates information from pending outcomes using endpoint-specific effective sample sizes and the mISO plateau model.</p>
+      <div class="three-col">
+        <article class="panel"><div class="step">01 / ADMISSIBILITY</div><h3>Screen both endpoints</h3><p>Use resolved endpoints at full weight and pending endpoints at their follow-up fraction. Beta posterior tail probabilities identify excessive toxicity and insufficient efficacy.</p><div class="math">n* = Σ w<sub>i</sub><br>w = 1 if resolved; v/U otherwise</div></article>
+        <article class="panel"><div class="step">02 / ESTIMATION</div><h3>Locate the plateau</h3><p>Collapse the candidate efficacy plateau, apply weighted isotonic regression to effective counts, then compare candidate AIC using the fractional log-likelihood.</p><div class="math">AIC(l) = 2l − 2 log L(l)</div></article>
+        <article class="panel"><div class="step">03 / DECISION</div><h3>Explore and adapt</h3><p>Wait until the maturity rule is satisfied. Explore safe higher doses, move one level toward the estimated OBD, or stop if no admissible dose remains.</p><div class="math">Suspend until mature<br>Escalate · Stay · De-escalate · Stop</div></article>
+      </div>
+      <div class="notice"><strong>Scope:</strong> delayed binary endpoints only. TITE-mISO is the name adopted here for mISO-B in the 2023 paper. The corrected implementation defaults to a joint strict-majority maturity rule; see implementation notes. The mISO-S comparator is shown only as published reference data. <a href="tite-miso-design/reference.md">Read the statistical reference.</a></div>
+    </section>
+    <section class="content" id="results">
+      <p class="eyebrow">Published operating characteristics</p><h2 id="result-title">Scenario 2 · Plateau at dose 2</h2>
+      <p class="section-intro">Reported TITE-mISO results (originally labeled mISO-B) from Table 2 of Qiu et al. (2023), based on 10,000 simulated trials per scenario. Change the scenario using the explorer above. These are historical published values, not newly simulated results.</p>
+      <div class="metrics" aria-live="polite"><div class="metric-box"><div class="metric" id="correct-pct">52.8%</div><div class="metric-sub" id="correct-label">Correct OBD selection</div></div><div class="metric-box"><div class="metric" id="no-obd-pct">15.3%</div><div class="metric-sub">No final OBD</div></div><div class="metric-box"><div class="metric" id="mean-n">54.6</div><div class="metric-sub">Mean sample size</div></div></div>
+      <article class="panel duration-panel"><div><p class="eyebrow">Trial duration · published Table 2</p><h3>Less waiting between cohorts</h3><p class="chart-note">Mean months in the selected scenario. mISO-S waits for complete outcomes.</p></div><div class="duration-compare" aria-live="polite"><div><span>TITE-mISO</span><div class="duration-track"><div id="tite-duration-bar" class="duration-fill tite"></div></div><strong id="tite-duration">39.5 mo</strong></div><div><span>mISO-S</span><div class="duration-track"><div id="suspend-duration-bar" class="duration-fill suspend"></div></div><strong id="suspend-duration">70.5 mo</strong></div><p id="duration-change" class="chart-note">44.0% shorter in the published comparison.</p></div></article>
+      <div class="two-col">
+        <article class="panel"><h3>Final dose selection</h3><div class="legend"><span><i class="key true"></i>Correct decision</span></div><svg id="selection-chart" class="chart" viewBox="0 0 502 255" role="img" aria-label="Published dose selection percentages"></svg><p class="chart-note">None = no OBD recommendation. Percentages use all simulated trials as denominator.</p></article>
+        <article class="panel"><h3>Per-dose operating characteristics</h3><div class="table-scroll"><table><thead><tr><th scope="col">Dose</th><th scope="col">Toxicity</th><th scope="col">Efficacy</th><th scope="col">Selected</th><th scope="col">Allocated</th></tr></thead><tbody id="dose-table-body"></tbody></table></div><p class="chart-note">True rates and historical selection/allocation percentages. Shaded row denotes true OBD.</p></article>
+      </div>
+      <div class="inline-links" style="margin-top:16px"><a href="data/scenarios.csv">Scenario inputs (CSV) ↗</a><a href="data/published_table2.csv">Published Table 2 (CSV) ↗</a><a href="#scenarios">Change scenario ↑</a></div>
+    </section>
+    <section class="content" id="code">
+      <p class="eyebrow">Reproducible research</p><h2>Run a simulation in R.</h2>
+      <p class="section-intro">Use the corrected TITE-mISO simulator, scenario tables, and numbered scripts. All examples and simulation workflows use the same implementation.</p>
+      <div class="two-col">
+        <article class="panel"><h3>Quick start</h3><pre><code>install.packages("Iso")
+source("R/TITE_mISO.oc.R")
+set.seed(202302)
+
+oc &lt;- TITE_mISO.oc(
+  ttox = c(.03,.10,.20,.30,.40,.50),
+  teff = c(.40,.60,.60,.60,.60,.60),
+  cohortsize = 3, ncohort = 20,
+  ntrial = 100, accrual = 3,
+  muT = .90, muE = .85
+)
+oc$prob.select
+oc$prob.stop
+oc$trial.dur</code></pre><p>Run from the repository root. Increase <code>ntrial</code> to evaluate operating characteristics with lower Monte Carlo error.</p></article>
+        <article class="panel"><h3>Repository workflow</h3><ul class="file-list"><li><a href="R/TITE_mISO.oc.R"><code>R/TITE_mISO.oc.R</code></a><span>Corrected TITE-mISO simulator</span></li><li><a href="scripts/01_single_scenario.R"><code>01_single_scenario.R</code></a><span>Single published scenario</span></li><li><a href="scripts/02_paper_scenarios.R"><code>02_paper_scenarios.R</code></a><span>All six Table 2 scenarios</span></li><li><a href="scripts/03_plot_results.R"><code>03_plot_results.R</code></a><span>New simulation figure</span></li><li><a href="tests/smoke_test.R"><code>smoke_test.R</code></a><span>Boundary and output checks</span></li><li><a href="docs/implementation_notes.md">Implementation notes</a><span>Corrections and verification status</span></li></ul></article>
+      </div>
+      <div class="notice"><strong>Validation status:</strong> the simulator is a research-release draft. R runtime checks and comparison with the paper are required before release; the website does not run the R simulator. It is not a clinical decision system.</div>
+    </section>
+    <section class="content" id="skill">
+      <div class="two-col"><div><p class="eyebrow">AI-assisted methods</p><h2>A portable TITE-mISO skill.</h2><p>The agent instructions document inputs, assumptions, decision rules, reproducible workflows, and interpretation. Agents must use real R execution for new numerical results.</p></div><article class="panel"><h3>tite-miso-design</h3><p>Four files: skill instructions, methodological reference, examples, and usage guidance.</p><a class="button primary" href="skills.html">Open the skill page</a></article></div>
+    </section>
+    <section class="content" id="references">
+      <p class="eyebrow">Publication and citation</p><h2>Associated paper</h2>
+      <article class="panel"><h3>Modified isotonic regression based phase I/II clinical trial design identifying optimal biological dose</h3><p>Yingjie Qiu, Yi Zhao, Hao Liu, Sha Cao, Chi Zhang, Yong Zang.<br><em>Contemporary Clinical Trials</em>. 2023;127:107139.</p><div class="inline-links"><a href="https://doi.org/10.1016/j.cct.2023.107139">DOI ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10065963/">Open full text ↗</a><a href="https://pubmed.ncbi.nlm.nih.gov/36870476/">PubMed ↗</a><a href="https://www.sciencedirect.com/science/article/abs/pii/S1551714423000629">Publisher ↗</a><a href="https://github.com/ASA-BIOP-COMPASS/ST1_3_mISO_design">Companion mISO ↗</a><a href="CITATION.cff">Citation file</a></div></article>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap footer-row"><span>ASA-BIOP-COMPASS · ST1.4 · TITE-mISO research repository</span><span><a href="LICENSE">License pending</a> · <a href="https://github.com/ASA-BIOP-COMPASS/ST1_4_TITE-mISO_design">GitHub</a></span></div></footer>
+</body></html>

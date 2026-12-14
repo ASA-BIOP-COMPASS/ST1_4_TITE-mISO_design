@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use TITE-mISO (published as mISO-B), please cite the associated publication."
+title: "TITE-mISO: Time-to-Event Modified Isotonic Regression-Based Phase I/II Dose Optimization"
+type: software
+version: 0.1.0
+repository-code: "https://github.com/ASA-BIOP-COMPASS/ST1_4_TITE-mISO_design"
+authors:
+  - name: ASA-BIOP-COMPASS
+preferred-citation:
+  type: article
+  title: "Modified isotonic regression based phase I/II clinical trial design identifying optimal biological dose"
+  authors:
+    - family-names: Qiu
+      given-names: Yingjie
+    - family-names: Zhao
+      given-names: Yi
+    - family-names: Liu
+      given-names: Hao
+    - family-names: Cao
+      given-names: Sha
+    - family-names: Zhang
+      given-names: Chi
+    - family-names: Zang
+      given-names: Yong
+  journal: "Contemporary Clinical Trials"
+  year: 2023
+  volume: "127"
+  doi: "10.1016/j.cct.2023.107139"
+  url: "https://pubmed.ncbi.nlm.nih.gov/36870476/"
